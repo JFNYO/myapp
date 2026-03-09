@@ -2,12 +2,20 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的APP</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="manifest.json">
-    <!-- 主题色 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WordMemo - 单词记忆</title>
+    
+    <!-- PWA必需 -->
+    <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#6366f1">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    
+    <!-- iOS全屏设置 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
     <div class="app-container">
@@ -24,6 +32,23 @@
         </main>
     </div>
     
-    <script src="app.js"></script>
+    <script src="app.js"></script
+                                 <!-- Service Worker注册 -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(registration => {
+                        console.log('SW注册成功:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('SW注册失败:', error);
+                    });
+            });
+        }
+    </script>
+    <script src="./app.js"></script>
 </body>
+</body>
+
 </html>
